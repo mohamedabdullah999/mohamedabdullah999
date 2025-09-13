@@ -1,7 +1,8 @@
 <h1 align="center">👋 Hi, I'm <b>Mohamed Abdullah</b></h1>
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&duration=3000&pause=500&color=5B2C6F&center=true&vCenter=true&multiline=true&width=500&height=80&lines=Backend+Developer;PHP+Native+and+Laravel+Learner" alt="Typing SVG"/>
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&duration=3000&pause=500&color=5B2C6F&center=true&vCenter=true&multiline=true&width=500&height=80&lines=Back+End+Developer+(Laravel+|+PHP)" alt="Typing SVG"/>
 </p>
+
 
 
 
