@@ -42,7 +42,7 @@
 ### 📫 Find me on
 
 <p align="center">
-  <a href="mailto:jerry2562005@gmail.com" target="_blank">
+  <a href="mailto:mohamed.abdullah.swe@gmail.com" target="_blank">
     <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
   </a>
   <a href="https://twitter.com/ma99851445" target="_blank">
