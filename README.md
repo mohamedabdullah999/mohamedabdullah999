@@ -10,7 +10,7 @@ I also teach full-stack Laravel to about 20 students. Based in Egypt, working in
 
 ## Selected work
 
-Each project has a two-minute version for clients and an engineering page with the decisions and their cost. Client code stays private. In all three, the client supplied the screen designs, and I designed the system behind them and built it.
+Each project has a two-minute version for clients and an engineering page with the decisions and their cost. Client code stays private. In these three, the client supplied the screen designs, and I designed the system behind them and built it.
 
 **All of it is live and measured.** The pages I tested score 99 or 100 for speed on Google PageSpeed, on a simulated phone (1 January 2027). Each project page has its scores, its tests and how it is deployed.
 
@@ -43,6 +43,13 @@ Each project has a two-minute version for clients and an engineering page with t
 </td>
 </tr>
 </table>
+
+### Team work: Tawwaq
+
+A platform by ZAT that takes a real-estate project in Saudi Arabia from a first request to a file that is ready for financing. I worked on it as a software engineer in an AI-first team: I worked out the rules and the edge cases, directed the AI that wrote the code, and reviewed the result. 30 of my pull requests were merged.
+
+<sub>TypeScript · NestJS 11 · Next.js 15 · PostgreSQL 17</sub><br>
+[My part in the project](projects/tawwaq/README.md)
 
 ## How I work
 
