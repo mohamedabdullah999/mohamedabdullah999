@@ -22,16 +22,6 @@ The conference needed a call for speakers, and a page for its Demo Day, where st
 - **Different visitors on one page.** A founder brings a pitch deck. An investor wants a seat. Showing both the same long form loses both.
 - **Organisers who work in Excel.** They need the applications as a file they can open and sort, with Arabic names intact.
 
-## Design decisions
-
-| Decision | The simpler option, and where it breaks | What this design costs |
-|---|---|---|
-| **Each language has its own address**, with the direction set by the server | Switching the text in the browser. The page flashes in the wrong direction, and search engines see one language | Every text is written twice, in matching files |
-| **One form that changes with the visitor** | Two separate forms, with the same contact fields and checks maintained twice | The form has to know which fields belong to whom |
-| **One applications table**: shared columns for contact details, and a flexible part for the rest | A table for each type of visitor, and then a third one for the next type | The database checks the shared columns, and the code checks the flexible part |
-| **One set of rules for the browser and the server** | Writing the checks twice. Sooner or later they disagree | Both sides must use the same language, here TypeScript |
-| **Store a scrambled form of the visitor's address** | Keeping the real IP address, which is personal data nobody needs | It can show repeats, and cannot show who |
-
 ## How an application works
 
 ```mermaid
@@ -62,16 +52,10 @@ Six fields, a live character counter, and clear messages in the visitor's langua
 
 <img src="screenshots/arabic-phone.webp" alt="Arabic page on a phone" width="260">
 
-## How it is built
-
-- One set of validation rules shared by the browser and the server
-- Pages are prepared in advance, so they open fast
-- Styles are written from design tokens, with no UI library
-- Fonts are hosted with the site, for Arabic and Latin
-- Forms work with the keyboard and with screen readers
-- A hidden trap field, a size limit and a limit on repeated requests
-- Visitor addresses are stored only as a salted hash
+[See the design decisions and what each one costs →](engineering.md)
 
 ---
 
-[← All projects](../../README.md) · Need something similar? [Email me](mailto:mohamed.abdullah.swe@gmail.com)
+**Planning something for visitors in two languages?** [Tell me who they are and what each one needs](mailto:mohamed.abdullah.swe@gmail.com).
+
+[← All projects](../../README.md)
