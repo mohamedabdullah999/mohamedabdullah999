@@ -1,4 +1,4 @@
-# Martians: how it is designed
+# Martians: how the system is designed
 
 **The reasoning, and what each decision costs.** The [short version](README.md) covers what the site does.
 
@@ -10,7 +10,7 @@
 
 **3. What happens if the team breaks something?** Every section has a default. What the team saves sits on top of it, so removing the change brings the original back.
 
-## Design decisions
+## Engineering decisions
 
 | Decision | The simpler option, and where it breaks | What this design costs |
 |---|---|---|
@@ -19,7 +19,7 @@
 | **Save the application first, send the email after the reply** | Sending inside the request. A slow mail server makes the applicant wait, or see an error | The admin list is the source of truth, and the email is only a notice |
 | **Tell bots "received" and store nothing** | Showing an error teaches them what to change | A person who sends the form within four seconds would be treated as a bot |
 | **Defaults in code, changes in the database** | Copying all texts into the database once. Then there is nothing to go back to | Two layers to merge, done in one place |
-| **A ready admin framework, styled as Martians** | Building every admin screen by hand takes time that visitors never see | The design works within what Filament allows |
+| **A ready admin framework, adapted to the supplied look** | Building every admin screen by hand takes time that visitors never see | The design works within what Filament allows |
 
 ### From an edit to the visitor
 

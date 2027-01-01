@@ -7,14 +7,15 @@
 | | |
 |---|---|
 | **Client** | Martians, a technology group |
-| **My role** | System design, development, deployment |
+| **My role** | System design, back end, turning the supplied screens into a working interface, deployment |
+| **UI design** | Screens supplied by the client |
 | **Users** | Visitors, applicants to the training program, and the company team |
 | **Stack** | Laravel 12, PHP 8.5, MariaDB, Filament 5, Tailwind CSS 4 |
 | **Live** | [martians.group](https://martians.group) |
 
 <sub>The source code belongs to the client and is private. Applicants and partners in the screenshots are invented.</sub>
 
-**This page is the short version, about two minutes.** Want more? [How it is designed](engineering.md) is for engineers, and the [team guide](admin.md) shows every admin screen.
+**This page is the short version, about two minutes.** Want more? [How the system is designed](engineering.md) is for engineers, and the [team guide](admin.md) shows every admin screen.
 
 ## The problem
 
@@ -56,7 +57,7 @@ An application is saved first, and the email comes after. If the mail service fa
 
 ## What the team gets
 
-One panel in the company's own look, for pages, services, partners, media, the community and applicants. Every section can be hidden, or returned to its original text.
+One panel for pages, services, partners, media, the community and applicants. Every section can be hidden, or returned to its original text.
 
 ![Applications](screenshots/admin-applications.webp)
 
