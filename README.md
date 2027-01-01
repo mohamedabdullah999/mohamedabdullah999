@@ -12,6 +12,8 @@ I also teach full-stack Laravel to about 20 students. Based in Egypt, working in
 
 Each project has a two-minute version for clients and an engineering page with the decisions and their cost. Client code stays private. In all three, the client supplied the screen designs, and I designed the system behind them and built it.
 
+**All of it is live and measured.** The pages I tested score 99 or 100 for speed on Google PageSpeed, on a simulated phone (1 January 2027). Each project page has its scores, its tests and how it is deployed.
+
 <table>
 <tr>
 <td width="50%" valign="top">
