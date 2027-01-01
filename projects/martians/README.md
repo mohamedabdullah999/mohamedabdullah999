@@ -51,7 +51,7 @@ Launchpad, the training program, is the first solution running on it.
 
 The team decides what visitors see, and when.
 
-- **Pause without deleting.** A switch takes a solution, a service or a partner off the site's lists and menus. The content stays saved for the day it returns.
+- **Pause without deleting.** One switch closes a solution, a service or a partner: its page, its menu links, and its application form if it has one. The content stays saved for the day it returns.
 - **Control the details too.** A solution can stay visible while one of its programs or sections is hidden.
 - **Choose what stands out.** Services and partners can be featured on the home page, and one partner in the menu.
 - **Saving is publishing.** Every visible word can be edited, and the change shows at once.
