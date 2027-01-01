@@ -1,14 +1,61 @@
 # Martians
 
-**Company website, recruitment funnel and content admin for [martians.group](https://martians.group).**
-
-Martians is a technology group. The site presents its services, solutions, partners and community, takes applications for its training program **Martians Launchpad**, and lets the team edit everything visitors read without touching code.
-
-**Live:** [martians.group](https://martians.group) · **Stack:** Laravel 12, PHP 8.5, MariaDB, Filament 5, Tailwind CSS 4
-
-> The source code belongs to the client and is private. This page shows how the system works. [Ask me](mailto:mohamed.abdullah.swe@gmail.com) for a walkthrough.
+**A company platform where the team controls every word, and a cached page opens without touching the database.**
 
 ![Home](screenshots/home.webp)
+
+| | |
+|---|---|
+| **Client** | Martians, a technology group |
+| **My role** | System design, development, deployment |
+| **Users** | Visitors, applicants to the training program, and the company team |
+| **Stack** | Laravel 12, PHP 8.5, MariaDB, Filament 5, Tailwind CSS 4 |
+| **Live** | [martians.group](https://martians.group) |
+
+<sub>The source code belongs to the client and is private. Applicants and partners in the screenshots are invented.</sub>
+
+**Contents:** [The problem](#the-problem) · [Thinking it through](#thinking-it-through) · [Design decisions](#design-decisions) · [What is inside](#what-is-inside) · [How an application works](#how-an-application-works) · [Admin panel](#admin-panel) · [Security](#security) · [Quality and deployment](#quality-and-deployment) · [What the project taught me](#what-the-project-taught-me)
+
+## The problem
+
+Martians runs several things under one name: services, partners, a community, and a training program called Launchpad. The site had three jobs that pull against each other:
+
+- **The team edits everything.** Headlines, buttons, error messages and the order of sections change often, and should not need a developer.
+- **Visitors get a fast page.** The easy way to make everything editable is to ask the database for everything, on every visit.
+- **Applicants are not lost.** A mail problem, a spam wave or a hidden form must never make a real application disappear.
+
+## Thinking it through
+
+**1. How often does content change, compared with how often it is read?** Reading happens far more than editing. So the work belongs at the moment of saving, and a visit should only read what is ready.
+
+**2. What does "editable" really mean?** If one label stays in the code, the promise is broken and the team calls a developer again. So the rule became absolute: no visible text in the code, and a test that fails if someone adds one.
+
+**3. What happens if the team breaks something?** Every section has a default. What the team saves sits on top of it, so removing the change brings the original back.
+
+## Design decisions
+
+| Decision | The simpler option, and where it breaks | What this design costs |
+|---|---|---|
+| **Keep content ready, and clear only what was edited** | Refreshing everything every few minutes. Edits appear late, and the work repeats for nothing | Each type of content must know which pages depend on it |
+| **Public pages without sessions or cookies** | The framework's default starts a session for every visitor, and that is work on every page | The form needs other protection: request limits, a trap field and a minimum filling time |
+| **Save the application first, send the email after the reply** | Sending inside the request. A slow mail server makes the applicant wait, or see an error | The admin list is the source of truth, and the email is only a notice |
+| **Tell bots "received" and store nothing** | Showing an error teaches them what to change | A person who sends the form within four seconds would be treated as a bot |
+| **Defaults in code, changes in the database** | Copying all texts into the database once. Then there is nothing to go back to | Two layers to merge, done in one place |
+| **A ready admin framework, styled as Martians** | Building every admin screen by hand takes time that visitors never see | The design works within what Filament allows |
+
+### From an edit to the visitor
+
+```mermaid
+flowchart LR
+    V[Visitor] --> P[Public pages<br>no session, no cookies]
+    P --> C[(Content cache)]
+    C -. first read only .-> DB[(MariaDB)]
+    T[Team] --> A[Filament admin]
+    A --> DB
+    A -- save clears only<br>the changed content --> C
+```
+
+The team presses save, the matching part of the cache is dropped, and the next visitor sees the new text. Tests check that a cached page runs **zero database queries**, and that a page with many rows runs no more queries than a page with one.
 
 ## What is inside
 
@@ -54,8 +101,6 @@ The email carries the name, field, governorate and a link to the admin. Phone, e
 The panel is built with Filament and carries the site's own identity: the same dark space background with moving stars, the brand blues, and orange kept for the save buttons. It follows the light or dark setting of the device, and the account menu switches it.
 
 ![Sign in](screenshots/admin-login.webp)
-
-<sub>The applicants and partners in these screenshots are invented.</sub>
 
 | Section | In one line |
 |---|---|
@@ -173,23 +218,6 @@ Three kinds: photo, video or text. Photos are uploaded or linked, and videos com
 | Add a partner | Partners → New partner |
 | Change a form error message | Site settings → Forms |
 
-## Architecture
-
-```mermaid
-flowchart LR
-    V[Visitor] --> P[Public pages<br>no session, no cookies]
-    P --> C[(Content cache)]
-    C -. first read only .-> DB[(MariaDB)]
-    T[Team] --> A[Filament admin]
-    A --> DB
-    A -- save clears only<br>the changed content --> C
-```
-
-- **No database queries for a cached page.** Public pages are stateless, and content is read once and then kept until it is edited.
-- **Editing clears only what changed.** Each model knows its own cache keys.
-- **One source for the form rules.** The server validates every field, and the browser shows the same messages.
-- **No text in the code.** A test fails if a public page contains a hardcoded label.
-
 ## Security
 
 - A strict Content Security Policy on public pages, with no inline scripts except one allowed by hash
@@ -211,6 +239,14 @@ flowchart LR
 ```
 
 If a deploy step fails, the site stays in maintenance mode instead of showing a broken page.
+
+## What the project taught me
+
+- **"Everything is editable" is a promise to test.** The first versions still had labels in the code. Moving them all out took a full pass over the site, and the automated check is what keeps it true.
+- **Small visual faults come from technical choices.** The moving background ran twice as fast on 120 Hz screens, because it counted frames. It now counts time.
+- **Libraries age while a project is running.** A security update for the admin framework arrived within weeks of launch, so the build now stops when a package has a known vulnerability.
+
+**What I would add next:** a message to applicants when their status changes, and a simple view of which step of the form people leave.
 
 ---
 
