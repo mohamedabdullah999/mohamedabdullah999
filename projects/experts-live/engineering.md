@@ -1,8 +1,8 @@
-# Experts Live Saudi 2026: how it is designed
+# Experts Live Saudi 2026: how the system is designed
 
 **The decisions behind the two sites, and what each one costs.** The [short version](README.md) covers what they do.
 
-## Design decisions
+## Engineering decisions
 
 | Decision | The simpler option, and where it breaks | What this design costs |
 |---|---|---|

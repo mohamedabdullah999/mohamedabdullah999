@@ -2,7 +2,7 @@
 
 **Software engineer. I design systems around how people work, then build and run them.**
 
-Every system starts as someone's problem: a student who travels to another city to ask if a device is free, or a team waiting for a developer to change one sentence. I work out the rules first, turn them into a design the client can read, and then build it: database, back end, interface, tests and the live server.
+Every system starts as someone's problem: a student who travels to another city to ask if a device is free, or a team waiting for a developer to change one sentence. I work out the rules first, turn them into a system design the client can read, and then build it: data model, business logic, back end, a working interface, tests and the live server.
 
 I also teach full-stack Laravel to about 20 students. Based in Egypt, working in Arabic and English.
 
@@ -10,7 +10,7 @@ I also teach full-stack Laravel to about 20 students. Based in Egypt, working in
 
 ## Selected work
 
-Each project has a two-minute version for clients and an engineering page with the decisions and their cost. Client code stays private.
+Each project has a two-minute version for clients and an engineering page with the decisions and their cost. Client code stays private. In all three, the client supplied the screen designs, and I designed the system behind them and built it.
 
 <table>
 <tr>
@@ -37,7 +37,7 @@ Each project has a two-minute version for clients and an engineering page with t
 <h3><a href="projects/experts-live/README.md">Experts Live Saudi 2026</a></h3>
 <p><b>Problem:</b> a conference in Riyadh has speakers, founders and investors, in two languages, and each wants something different.</p>
 <p><b>Solution:</b> two event sites, Arabic and English, where founders and investors each see only their own fields and the organisers get one clean list.</p>
-<p><sub>Right-to-left design · Next.js 16 · TypeScript · PostgreSQL</sub><br><a href="projects/experts-live/README.md">Overview</a> · <a href="projects/experts-live/engineering.md">Engineering</a></p>
+<p><sub>Arabic and English · Next.js 16 · TypeScript · PostgreSQL</sub><br><a href="projects/experts-live/README.md">Overview</a> · <a href="projects/experts-live/engineering.md">Engineering</a></p>
 </td>
 </tr>
 </table>
@@ -49,8 +49,8 @@ You see the system on paper before I write code, while a change still costs a co
 | Step | What happens | What you have at the end |
 |---|---|---|
 | **1. Understand** | We go through who does what today, and which mistakes cost money or trust | A list of users, rules and exceptions |
-| **2. Design** | I draw the workflow, the data model and the main screens, and explain the trade-offs | A system design preview to approve |
-| **3. Build** | I work in small reviewed changes, starting with the riskiest part | A working version you can try |
+| **2. Design** | I map the workflow, the data model and the business rules, and explain the trade-offs | A system design preview to approve |
+| **3. Build** | I work in small reviewed changes, starting with the riskiest part. Your screen designs become working pages | A working version you can try |
 | **4. Prove** | Automated tests cover the rules that matter: prices, availability, permissions | Tests that run on every change |
 | **5. Launch** | I set up the server, deploy, and document how the team uses the system | A live system and a guide for it |
 
@@ -58,7 +58,7 @@ You see the system on paper before I write code, while a change still costs a co
 
 AI tools are part of my daily work. They make me faster at writing, testing and reviewing code. What makes the result hold up is the engineering around them:
 
-- **The design comes first.** I decide the data model, the boundaries and the rules, and the tools work inside them.
+- **The system design comes first.** I decide the data model, the boundaries and the rules, and the tools work inside them.
 - **Nothing ships on trust.** Code goes through review, automated tests and a security audit, whoever wrote it.
 - **The responsibility is mine.** I answer for what goes live.
 
@@ -69,7 +69,7 @@ AI tools are part of my daily work. They make me faster at writing, testing and 
 | **System design** | Data modelling, workflows and states, transactions and locking, caching, access control |
 | **Foundations** | Data structures, object-oriented design, databases and SQL, operating systems, computer architecture |
 | **Back end** | PHP, Laravel, Filament, MySQL, MariaDB, PostgreSQL |
-| **Front end** | HTML, CSS, JavaScript, TypeScript, Next.js, Tailwind CSS, Alpine.js, Arabic and right-to-left interfaces |
+| **Front end** | HTML, CSS, JavaScript, TypeScript, Next.js, Tailwind CSS, Alpine.js, building supplied designs in Arabic and English |
 | **Delivery** | Git, GitHub Actions, Pest, Linux hosting, deployment |
 
 ## Contact
