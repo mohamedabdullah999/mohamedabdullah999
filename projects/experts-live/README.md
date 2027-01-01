@@ -53,6 +53,21 @@ Six fields, a live character counter, and clear messages in the visitor's langua
 
 <img src="screenshots/arabic-phone.webp" alt="Arabic page on a phone" width="260">
 
+## Tested, fast and live
+
+Google PageSpeed scores for the two live pages, out of 100:
+
+| Page | Speed | Accessibility | Best practices |
+|---|:---:|:---:|:---:|
+| Demo Day, Arabic | **100** | **100** | **100** |
+| Call for speakers, English | **100** | **100** | **100** |
+
+<sub>Simulated mid-range phone with slow 4G, 1 January 2027. Scores move a little between runs. Run it yourself: [Demo Day](https://pagespeed.web.dev/analysis?form_factor=mobile&url=https%3A%2F%2Fexperts-live-landing-page.vercel.app%2Far), [call for speakers](https://pagespeed.web.dev/analysis?form_factor=mobile&url=https%3A%2F%2Fglobal.expertslive.sa%2Fspeakerreg%2Fen).</sub>
+
+- **Tested under load:** before launch, the Demo Day form took over 1,000 applications a second on a small test server (2 processor cores), and none were lost.
+- **Tested for accessibility:** an automated check found no problems in either language, on desktop or phone.
+- **Deployed:** the call for speakers runs on the event's own domain, and Demo Day on Vercel.
+
 [See the engineering decisions and what each one costs →](engineering.md)
 
 ---
