@@ -1,4 +1,4 @@
-# Pharmacy Booking: how it is designed
+# Pharmacy Booking: how the system is designed
 
 **The rules, the reasoning, and what each decision costs.** The [short version](README.md) covers what the system does.
 
@@ -20,7 +20,7 @@ The goal was simple to say: a student should know everything before leaving home
 
 **3. What are devices and supplies, really?** A device is *time*: it is free or busy. A supply is *quantity*: there are some left or not. They share one catalog, one cart and one invoice, and each has its own availability check.
 
-## Design decisions
+## Engineering decisions
 
 | Decision | The simpler option, and where it breaks | What this design costs |
 |---|---|---|

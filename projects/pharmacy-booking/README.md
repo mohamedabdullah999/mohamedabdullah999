@@ -7,14 +7,15 @@
 | | |
 |---|---|
 | **Built for** | Faculty of Pharmacy, Zagazig University |
-| **My role** | System design, development, deployment |
+| **My role** | System design, back end, turning the supplied screens into a working interface, deployment |
+| **UI design** | Screens supplied by the client |
 | **Users** | Students and researchers, faculty staff and the cashier |
 | **Stack** | Laravel 13, PHP 8.4, MySQL, Blade, Tailwind CSS 4 |
 | **Live** | [pharmacyzued.com](https://pharmacyzued.com), in Arabic and English |
 
 <sub>The source code is private. Names, phone numbers and national IDs in the screenshots are invented.</sub>
 
-**This page is the short version, about two minutes.** Want more? [How it is designed](engineering.md) is for engineers, and the [staff guide](admin.md) shows every admin screen.
+**This page is the short version, about two minutes.** Want more? [How the system is designed](engineering.md) is for engineers, and the [staff guide](admin.md) shows every admin screen.
 
 ## The problem
 
