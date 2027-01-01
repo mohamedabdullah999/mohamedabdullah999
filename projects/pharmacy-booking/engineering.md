@@ -12,9 +12,9 @@
 
 ## Thinking it through
 
-Three questions explain most of this design.
+The goal was simple to say: a student should know everything before leaving home. That only works if what the site shows is true, and three questions follow from it.
 
-**1. What is the one thing that must never go wrong?** Double booking. A wrong color can be fixed tomorrow. A double booking wastes someone's experiment. So availability is decided in one place, on the server, at the moment the order is saved.
+**1. What is the one thing that must never go wrong?** Double booking. A wrong color can be fixed tomorrow. A double booking brings back the wasted trip the system was built to end. So availability is decided in one place, on the server, at the moment the order is saved.
 
 **2. What does "booked" mean when nobody has paid?** It means a hold with a deadline. That turned an order into something with a life: it starts pending, and ends as paid or expired. Every other rule about devices and stock follows from that.
 
