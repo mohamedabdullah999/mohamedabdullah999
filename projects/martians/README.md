@@ -1,6 +1,6 @@
 # Martians
 
-**A company platform where the team controls every word, and a cached page opens without touching the database.**
+**One platform for a company that keeps starting new businesses, so each launch is a new page and not a new website.**
 
 ![Home](screenshots/home.webp)
 
@@ -19,15 +19,42 @@
 
 ## The problem
 
-Martians runs services, partnerships, a community and a training program under one name. The site had three jobs that pull against each other:
+Martians plans to run several businesses, some paid and some free for the community. The obvious path was a website for each one, and every new website means paying again for a design, development, a domain and a server.
 
-- The team changes its words often, and should not wait for a developer.
-- Visitors should get a fast page.
-- Nobody who applies to the training program should be lost.
+It also gets harder to run with every launch:
 
-## The solution
+- **For the company:** money meant for the business goes into websites, and each one is managed in a different place.
+- **For customers:** they have to remember which site had which service, or ask someone for the link.
+- **For daily work:** hiding an offer or changing a sentence waits for a developer.
 
-A site where every visible word comes from an admin panel. Saving is publishing: the change shows at once, and only that part of the site is prepared again. Everyone else keeps getting a page that is already ready.
+## The idea
+
+In our meetings I suggested turning it around: **one parent company, one platform, and every business inside it as a "solution".** The name follows the idea. The domain is `martians.group`, because it is a group and not a single product.
+
+```mermaid
+flowchart TD
+    M[martians.group<br>one domain, one server, one admin] --> L[Launchpad<br>training program, live]
+    M --> C[Community<br>free activities, live]
+    M --> N[Next solution<br>added from the admin]
+```
+
+| A website for every business | One platform |
+|---|---|
+| Pay for a design, a domain and a server each time | One domain and one hosting plan for all of them |
+| Start every launch from zero | Add a solution in the admin, and it gets its own page |
+| Customers search for the right link | Everything is under **Solutions** in the menu |
+| A separate admin for each site | One admin for everything |
+
+Launchpad, the training program, is the first solution running on it.
+
+## Control without a developer
+
+The team decides what visitors see, and when.
+
+- **Pause without deleting.** A switch takes a solution, a service or a partner off the site's lists and menus. The content stays saved for the day it returns.
+- **Control the details too.** A solution can stay visible while one of its programs or sections is hidden.
+- **Choose what stands out.** Services and partners can be featured on the home page, and one partner in the menu.
+- **Saving is publishing.** Every visible word can be edited, and the change shows at once.
 
 | Services | Launchpad |
 |---|---|
@@ -57,15 +84,19 @@ An application is saved first, and the email comes after. If the mail service fa
 
 ## What the team gets
 
-One panel for pages, services, partners, media, the community and applicants. Every section can be hidden, or returned to its original text.
+One panel for solutions, pages, services, partners, media, the community and applicants. Any page section can go back to its original text.
 
 ![Applications](screenshots/admin-applications.webp)
 
 [See every admin screen →](admin.md)
 
+## Found on Google
+
+Each solution is added to the site map by itself, and pages carry the information search engines read. On 1 January 2027, a Google search for "Martians Group" showed the site as the first result, and Google's AI summary described the company from its pages.
+
 ## Three things that had to be right
 
-1. **Everything is really editable.** An automated test fails if anyone writes a visible word into the code.
+1. **Growing must not need a rebuild.** A new solution is new content in the same system. An automated test also fails if anyone writes a visible word into the code.
 2. **Editable does not mean slow.** A page that is already prepared opens with no database queries.
 3. **A bad release never reaches visitors half done.** Tests run before every release, and a failed step leaves a maintenance page instead of a broken site.
 
@@ -73,6 +104,6 @@ One panel for pages, services, partners, media, the community and applicants. Ev
 
 ---
 
-**Does your team wait for a developer to change a sentence?** [Tell me what you update most](mailto:mohamed.abdullah.swe@gmail.com), and I will reply with how I would design it.
+**Planning more than one business, brand or service?** [Tell me what you have now and what comes next](mailto:mohamed.abdullah.swe@gmail.com), and I will reply with how I would design it.
 
 [← All projects](../../README.md)

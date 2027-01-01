@@ -4,6 +4,8 @@
 
 ## Thinking it through
 
+**Where does a new business live?** This question came first. A separate site for each one repeats the design, the domain, the server and the admin. So a business became a record called a solution, with its own page, lists and visibility, inside one parent site. Three more questions follow from that.
+
 **1. How often does content change, compared with how often it is read?** Reading happens far more than editing. So the work belongs at the moment of saving, and a visit should only read what is ready.
 
 **2. What does "editable" really mean?** If one label stays in the code, the promise is broken and the team calls a developer again. So the rule became absolute: no visible text in the code, and a test that fails if someone adds one.
@@ -14,6 +16,8 @@
 
 | Decision | The simpler option, and where it breaks | What this design costs |
 |---|---|---|
+| **Every business is a solution inside one site** | A website for each one. Cost and maintenance grow with every launch | Solutions share one server and one release, so a mistake in one could reach the others. Tests run before every release |
+| **A standard page for new solutions, and a custom page when one needs it** | A custom page every time brings the developer back into every launch | A special layout, like Launchpad's, is still development work |
 | **Keep content ready, and clear only what was edited** | Refreshing everything every few minutes. Edits appear late, and the work repeats for nothing | Each type of content must know which pages depend on it |
 | **Public pages without sessions or cookies** | The framework's default starts a session for every visitor, and that is work on every page | The form needs other protection: request limits, a trap field and a minimum filling time |
 | **Save the application first, send the email after the reply** | Sending inside the request. A slow mail server makes the applicant wait, or see an error | The admin list is the source of truth, and the email is only a notice |
