@@ -1,76 +1,39 @@
-<h1 align="center">👋 Hi, I'm <b>Mohamed Abdullah</b></h1>
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&duration=3000&pause=500&color=5B2C6F&center=true&vCenter=true&multiline=true&width=500&height=80&lines=Back+End+Developer+(Laravel+|+PHP)" alt="Typing SVG"/>
-</p>
+# Mohamed Abdullah
 
+I build web systems with Laravel: booking, admin panels and bilingual websites, from the database to the live server. I also teach full-stack Laravel to about 20 students.
 
+Based in Egypt. Arabic and English.
 
+## Selected work
 
----
+Client code is private, so each project has a page with screenshots, the workflow, the admin guide and how it is built.
 
-### 🧑‍💻 About Me
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="projects/pharmacy-booking/README.md"><img src="projects/pharmacy-booking/screenshots/catalog.webp" alt="Pharmacy Booking catalog"></a>
+<h3><a href="projects/pharmacy-booking/README.md">Pharmacy Booking</a></h3>
+<p>Lab equipment booking and supplies for the Faculty of Pharmacy, Zagazig University. Booking by hour, day, week or month with no double booking, discounts by national ID, and formal PDF invoices.</p>
+<p><sub>Laravel 13 · MySQL · Tailwind CSS</sub><br><a href="https://pharmacyzued.com">pharmacyzued.com</a></p>
+</td>
+<td width="50%" valign="top">
+<a href="projects/martians/README.md"><img src="projects/martians/screenshots/home.webp" alt="Martians home page"></a>
+<h3><a href="projects/martians/README.md">Martians</a></h3>
+<p>Website and content admin for a technology group. The team edits every text without a developer, and applicants to its training program go from a three-step form to a follow-up list.</p>
+<p><sub>Laravel 12 · Filament 5 · MariaDB</sub><br><a href="https://martians.group">martians.group</a></p>
+</td>
+</tr>
+</table>
 
-- 🏫 Student at Faculty of Computer and Information, Zagazig University (Class of 2027)
-- 💻 Passionate about backend Development
-- 🎯 Always looking for new opportunities to learn and grow
-- 🧠 Currently learning: Backend Development PHP , laravel  and Problem Solving
-- 🌱 Love building side projects and solving coding problems
+## What I work with
 
----
+**Back end:** PHP, Laravel, Filament, MySQL, MariaDB, PostgreSQL, Pest  
+**Front end:** Blade, Tailwind CSS, JavaScript, Alpine.js  
+**Delivery:** GitHub Actions, automated tests, server setup and deployment
 
-### 💻 Technologies & Tools
+## Work with me
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=cpp,html,php,mysql,laravel,git,vscode,figma" />
-</p>
+- **Need a system?** Tell me what your team does by hand today, and I will tell you what it would take.
+- **Learning Laravel?** Tell me your level and what you want to build.
 
----
-
-### 📈 GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=mohamedabdullah999&show_icons=true&theme=radical&hide_border=true" alt="GitHub Stats" width="350"/>
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mohamedabdullah999&theme=radical&hide_border=true" alt="GitHub Streak" width="370"/>
-  <br/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mohamedabdullah999&layout=compact&theme=radical&hide_border=true" alt="Top Languages" width="360"/>
-</p>
-
-
-
----
-
-### 📫 Find me on
-
-<p align="center">
-  <a href="mailto:mohamed.abdullah.swe@gmail.com" target="_blank">
-    <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://twitter.com/ma99851445" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" />
-  </a>
-  <a href="https://linkedin.com/in/mohamed-abdullah-1890b02ab" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://facebook.com/mohvmed.vbdullvh" target="_blank">
-    <img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" />
-  </a>
-  <a href="https://instagram.com/mo7am_ed3bdalla" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" />
-  </a>
-  <a href="https://www.youtube.com/c/mohamed%20abdullah" target="_blank">
-    <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" />
-  </a>
-  <a href="https://github.com/mohamedabdullah999" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-171515?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-  <a href="https://codeforces.com/profile/jerry_jj" target="_blank">
-    <img src="https://img.shields.io/badge/Codeforces-1f8acb?style=for-the-badge&logo=codeforces&logoColor=white" />
-  </a>
-  <a href="https://www.leetcode.com/jerry_999" target="_blank">
-    <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" />
-  </a>
-  <a href="https://discord.gg/ptHRXSUBnh" target="_blank">
-    <img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" />
-  </a>
-</p>
-
+[Email](mailto:mohamed.abdullah.swe@gmail.com) · [LinkedIn](https://linkedin.com/in/mohamed-abdullah-1890b02ab)
