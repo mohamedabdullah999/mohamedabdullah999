@@ -116,6 +116,21 @@ Google PageSpeed scores for the live site, out of 100:
 - **Fast:** a prepared page needs no database queries, and fonts, images and scripts are kept small.
 - **Deployed:** merging an approved change puts it on the live server by itself, after the tests pass.
 
+## Planned next: Events
+
+*Not built yet. This is the next module we are planning.*
+
+**The problem:** Martians holds online meetings and workshops, some with guest speakers. Dates are announced in group chats, where a message is soon buried and people keep asking when the next one is.
+
+**The plan:** one public page with everything that is coming up, so the team shares a single link.
+
+- **Visitors** see the next meetings and workshops in date order, with the speaker, the topic and the link to join. No sign-up is needed.
+- **Times** are shown for both Egypt and Saudi Arabia, because people join from both.
+- **The team** adds, edits, postpones or hides an event from the same admin, without a developer.
+- **Past events** move to their own list by themselves.
+
+It fits the platform as it is: a new type of content, with the same admin, switches and cache as the rest of the site.
+
 ---
 
 **Planning more than one business, brand or service?** [Tell me what you have now and what comes next](mailto:mohamed.abdullah.swe@gmail.com), and I will reply with how I would design it.
