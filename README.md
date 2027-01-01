@@ -10,7 +10,7 @@ I also teach full-stack Laravel to about 20 students. Based in Egypt, working in
 
 ## Selected work
 
-Each case study covers the problem, the design decisions and what they cost, and the finished system. Client code stays private.
+Each project has a two-minute version for clients and an engineering page with the decisions and their cost. Client code stays private.
 
 <table>
 <tr>
@@ -19,14 +19,14 @@ Each case study covers the problem, the design decisions and what they cost, and
 <h3><a href="projects/pharmacy-booking/README.md">Pharmacy Booking</a></h3>
 <p><b>Problem:</b> a university faculty rents out lab devices and sells supplies, with payment at a cashier. One device must never be promised to two researchers.</p>
 <p><b>Solution:</b> a booking system that holds the device and the stock for 48 hours, issues a formal invoice, and releases everything by itself if nobody pays.</p>
-<p><sub>Concurrency · Pricing rules · Laravel 13 · MySQL</sub><br><a href="projects/pharmacy-booking/README.md">Case study</a> · <a href="https://pharmacyzued.com">Live</a></p>
+<p><sub>Concurrency · Pricing rules · Laravel 13 · MySQL</sub><br><a href="projects/pharmacy-booking/README.md">Overview</a> · <a href="projects/pharmacy-booking/engineering.md">Engineering</a> · <a href="https://pharmacyzued.com">Live</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="projects/martians/README.md"><img src="projects/martians/screenshots/home.webp" alt="Martians home page"></a>
 <h3><a href="projects/martians/README.md">Martians</a></h3>
 <p><b>Problem:</b> a technology group needs a fast site, control over every word on it, and a clear path for people applying to its training program.</p>
 <p><b>Solution:</b> a content platform where saving is publishing, cached pages open without touching the database, and every application is saved before anything else can fail.</p>
-<p><sub>Caching · Content modelling · Laravel 12 · Filament 5</sub><br><a href="projects/martians/README.md">Case study</a> · <a href="https://martians.group">Live</a></p>
+<p><sub>Caching · Content modelling · Laravel 12 · Filament 5</sub><br><a href="projects/martians/README.md">Overview</a> · <a href="projects/martians/engineering.md">Engineering</a> · <a href="https://martians.group">Live</a></p>
 </td>
 </tr>
 <tr>
@@ -37,7 +37,7 @@ Each case study covers the problem, the design decisions and what they cost, and
 <h3><a href="projects/experts-live/README.md">Experts Live Saudi 2026</a></h3>
 <p><b>Problem:</b> a conference in Riyadh has speakers, founders and investors, in two languages, and each wants something different.</p>
 <p><b>Solution:</b> two event sites, Arabic and English, where founders and investors each see only their own fields and the organisers get one clean list.</p>
-<p><sub>Right-to-left design · Next.js 16 · TypeScript · PostgreSQL</sub><br><a href="projects/experts-live/README.md">Case study</a></p>
+<p><sub>Right-to-left design · Next.js 16 · TypeScript · PostgreSQL</sub><br><a href="projects/experts-live/README.md">Overview</a> · <a href="projects/experts-live/engineering.md">Engineering</a></p>
 </td>
 </tr>
 </table>
