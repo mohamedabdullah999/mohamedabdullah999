@@ -1,47 +1,78 @@
 # Mohamed Abdullah
 
-I build web systems with Laravel: booking, admin panels and bilingual websites, from the database to the live server. I also teach full-stack Laravel to about 20 students.
+**Software engineer. I design systems around how people work, then build and run them.**
 
-Based in Egypt. Arabic and English.
+Every system starts as a problem: a device two people want at the same hour, a payment that happens at a counter, a team waiting for a developer to change one sentence. I work out the rules first, turn them into a design the client can read, and then build it: database, back end, interface, tests and the live server.
+
+I also teach full-stack Laravel to about 20 students. Based in Egypt, working in Arabic and English.
+
+[Selected work](#selected-work) · [How I work](#how-i-work) · [How I use AI](#how-i-use-ai) · [Skills](#skills) · [Contact](#contact)
 
 ## Selected work
 
-Each project has a page with screenshots, the workflow and how it is built. Client code stays private.
+Each case study covers the problem, the design decisions and what they cost, and the finished system. Client code stays private.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="projects/pharmacy-booking/README.md"><img src="projects/pharmacy-booking/screenshots/catalog.webp" alt="Pharmacy Booking catalog"></a>
+<a href="projects/pharmacy-booking/README.md"><img src="projects/pharmacy-booking/screenshots/cover.webp" alt="Catalog of lab devices in the Pharmacy Booking system"></a>
 <h3><a href="projects/pharmacy-booking/README.md">Pharmacy Booking</a></h3>
-<p>Lab equipment booking and supplies for the Faculty of Pharmacy, Zagazig University. Booking by hour, day, week or month with no double booking, discounts by national ID, and formal PDF invoices.</p>
-<p><sub>Laravel 13 · MySQL · Tailwind CSS</sub><br><a href="https://pharmacyzued.com">pharmacyzued.com</a></p>
+<p><b>Problem:</b> a university faculty rents out lab devices and sells supplies, with payment at a cashier. One device must never be promised to two researchers.</p>
+<p><b>Solution:</b> a booking system that holds the device and the stock for 48 hours, issues a formal invoice, and releases everything by itself if nobody pays.</p>
+<p><sub>Concurrency · Pricing rules · Laravel 13 · MySQL</sub><br><a href="projects/pharmacy-booking/README.md">Case study</a> · <a href="https://pharmacyzued.com">Live</a></p>
 </td>
 <td width="50%" valign="top">
 <a href="projects/martians/README.md"><img src="projects/martians/screenshots/home.webp" alt="Martians home page"></a>
 <h3><a href="projects/martians/README.md">Martians</a></h3>
-<p>Website and content admin for a technology group. The team edits every text without a developer, and applicants to its training program go from a three-step form to a follow-up list.</p>
-<p><sub>Laravel 12 · Filament 5 · MariaDB</sub><br><a href="https://martians.group">martians.group</a></p>
+<p><b>Problem:</b> a technology group needs a fast site, control over every word on it, and a clear path for people applying to its training program.</p>
+<p><b>Solution:</b> a content platform where saving is publishing, cached pages open without touching the database, and every application is saved before anything else can fail.</p>
+<p><sub>Caching · Content modelling · Laravel 12 · Filament 5</sub><br><a href="projects/martians/README.md">Case study</a> · <a href="https://martians.group">Live</a></p>
 </td>
 </tr>
 <tr>
 <td colspan="2" valign="top">
 <a href="projects/experts-live/README.md"><img src="projects/experts-live/screenshots/demo-day.webp" alt="Experts Live Saudi Demo Day page"></a>
 <h3><a href="projects/experts-live/README.md">Experts Live Saudi 2026</a></h3>
-<p>Two event sites in Arabic and English for a technology conference in Riyadh: a call for speakers, and a Demo Day page where founders apply and investors ask for an invite.</p>
-<p><sub>Next.js 16 · TypeScript · PostgreSQL</sub></p>
+<p><b>Problem:</b> a conference in Riyadh has speakers, founders and investors, in two languages, and each wants something different.</p>
+<p><b>Solution:</b> two event sites, Arabic and English, where founders and investors each see only their own fields and the organisers get one clean list.</p>
+<p><sub>Right-to-left design · Next.js 16 · TypeScript · PostgreSQL</sub><br><a href="projects/experts-live/README.md">Case study</a></p>
 </td>
 </tr>
 </table>
 
-## What I work with
+## How I work
 
-**Back end:** PHP, Laravel, Filament, MySQL, MariaDB, PostgreSQL, Pest  
-**Front end:** Blade, Tailwind CSS, JavaScript, Alpine.js, Next.js  
-**Delivery:** GitHub Actions, automated tests, server setup and deployment
+You see the system on paper before I write code, while a change still costs a conversation.
 
-## Work with me
+| Step | What happens | What you have at the end |
+|---|---|---|
+| **1. Understand** | We go through who does what today, and which mistakes cost money or trust | A list of users, rules and exceptions |
+| **2. Design** | I draw the workflow, the data model and the main screens, and explain the trade-offs | A system design preview to approve |
+| **3. Build** | I work in small reviewed changes, starting with the riskiest part | A working version you can try |
+| **4. Prove** | Automated tests cover the rules that matter: prices, availability, permissions | Tests that run on every change |
+| **5. Launch** | I set up the server, deploy, and document how the team uses the system | A live system and a guide for it |
 
-- **Need a system?** Tell me what your team does by hand today, and I will tell you what it would take.
-- **Learning Laravel?** Tell me your level and what you want to build.
+## How I use AI
+
+AI tools are part of my daily work. They make me faster at writing, testing and reviewing code. What makes the result hold up is the engineering around them:
+
+- **The design comes first.** I decide the data model, the boundaries and the rules, and the tools work inside them.
+- **Nothing ships on trust.** Code goes through review, automated tests and a security audit, whoever wrote it.
+- **The responsibility is mine.** I answer for what goes live.
+
+## Skills
+
+| Area | What I use |
+|---|---|
+| **System design** | Data modelling, workflows and states, transactions and locking, caching, access control |
+| **Foundations** | Data structures, object-oriented design, databases and SQL, operating systems, computer architecture |
+| **Back end** | PHP, Laravel, Filament, MySQL, MariaDB, PostgreSQL |
+| **Front end** | HTML, CSS, JavaScript, TypeScript, Next.js, Tailwind CSS, Alpine.js, Arabic and right-to-left interfaces |
+| **Delivery** | Git, GitHub Actions, Pest, Linux hosting, deployment |
+
+## Contact
+
+- **You need a system:** tell me what your team does by hand today. I will reply with how I would approach it.
+- **You want to learn:** tell me your level and what you want to build.
 
 [Email](mailto:mohamed.abdullah.swe@gmail.com) · [LinkedIn](https://linkedin.com/in/mohamed-abdullah-1890b02ab)
