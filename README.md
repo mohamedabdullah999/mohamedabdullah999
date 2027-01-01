@@ -2,7 +2,7 @@
 
 **Software engineer. I design systems around how people work, then build and run them.**
 
-Every system starts as someone's problem: a student who travels to another city to ask if a device is free, or a team waiting for a developer to change one sentence. I work out the rules first, turn them into a system design the client can read, and then build it: data model, business logic, back end, a working interface, tests and the live server.
+Every system starts as someone's problem: a student who travels to another city to ask if a device is free, or a company about to pay for a new website with every business it starts. I work out the rules first, turn them into a system design the client can read, and then build it: data model, business logic, back end, a working interface, tests and the live server.
 
 I also teach full-stack Laravel to about 20 students. Based in Egypt, working in Arabic and English.
 
@@ -24,9 +24,9 @@ Each project has a two-minute version for clients and an engineering page with t
 <td width="50%" valign="top">
 <a href="projects/martians/README.md"><img src="projects/martians/screenshots/home.webp" alt="Martians home page"></a>
 <h3><a href="projects/martians/README.md">Martians</a></h3>
-<p><b>Problem:</b> a technology group needs a fast site, control over every word on it, and a clear path for people applying to its training program.</p>
-<p><b>Solution:</b> a content platform where saving is publishing, cached pages open without touching the database, and every application is saved before anything else can fail.</p>
-<p><sub>Caching · Content modelling · Laravel 12 · Filament 5</sub><br><a href="projects/martians/README.md">Overview</a> · <a href="projects/martians/engineering.md">Engineering</a> · <a href="https://martians.group">Live</a></p>
+<p><b>Problem:</b> a company plans several businesses, and each one would need its own website, domain, server and admin.</p>
+<p><b>Solution:</b> one platform where every business is a solution under the parent company. The team adds, edits or pauses it from one admin.</p>
+<p><sub>Platform architecture · Caching · Laravel 12 · Filament 5</sub><br><a href="projects/martians/README.md">Overview</a> · <a href="projects/martians/engineering.md">Engineering</a> · <a href="https://martians.group">Live</a></p>
 </td>
 </tr>
 <tr>
