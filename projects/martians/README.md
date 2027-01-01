@@ -102,6 +102,20 @@ Each solution is added to the site map by itself, and pages carry the informatio
 
 [See the reasoning and what each decision costs →](engineering.md)
 
+## Tested, fast and live
+
+Google PageSpeed scores for the live site, out of 100:
+
+| Speed | Accessibility | Best practices | SEO |
+|:---:|:---:|:---:|:---:|
+| **99** | **100** | **100** | **100** |
+
+<sub>Home page on a simulated mid-range phone with slow 4G, 1 January 2027. Scores move a little between runs. [Run it yourself](https://pagespeed.web.dev/analysis?form_factor=mobile&url=https%3A%2F%2Fmartians.group%2F).</sub>
+
+- **Tested:** more than 400 automated tests run before every release.
+- **Fast:** a prepared page needs no database queries, and fonts, images and scripts are kept small.
+- **Deployed:** merging an approved change puts it on the live server by itself, after the tests pass.
+
 ---
 
 **Planning more than one business, brand or service?** [Tell me what you have now and what comes next](mailto:mohamed.abdullah.swe@gmail.com), and I will reply with how I would design it.

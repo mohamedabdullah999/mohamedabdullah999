@@ -80,6 +80,20 @@ flowchart LR
 
 [See the reasoning and what each decision costs →](engineering.md)
 
+## Tested, fast and live
+
+Google PageSpeed scores for the live site, out of 100:
+
+| Speed | Accessibility | Best practices | SEO |
+|:---:|:---:|:---:|:---:|
+| **100** | **98** | **100** | **100** |
+
+<sub>Home page on a simulated mid-range phone with slow 4G, 1 January 2027. Scores move a little between runs. [Run it yourself](https://pagespeed.web.dev/analysis?form_factor=mobile&url=https%3A%2F%2Fpharmacyzued.com%2F).</sub>
+
+- **Tested:** 79 automated tests on every change, most of them on prices, bookings, stock and payment.
+- **Fast:** the catalog loads 12 items at a time, pictures load when they are needed, and the common searches use database indexes.
+- **Deployed:** it runs on its own domain. Each update starts with a backup and can be rolled back.
+
 ---
 
 **Do people have to call or visit you just to ask what is available?** [Tell me how it works today](mailto:mohamed.abdullah.swe@gmail.com), and I will reply with how I would design it.
