@@ -6,7 +6,7 @@ Based in Egypt. Arabic and English.
 
 ## Selected work
 
-Client code is private, so each project has a page with screenshots, the workflow, the admin guide and how it is built.
+Each project has a page with screenshots, the workflow and how it is built. Client code stays private.
 
 <table>
 <tr>
@@ -23,12 +23,20 @@ Client code is private, so each project has a page with screenshots, the workflo
 <p><sub>Laravel 12 · Filament 5 · MariaDB</sub><br><a href="https://martians.group">martians.group</a></p>
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+<a href="projects/experts-live/README.md"><img src="projects/experts-live/screenshots/demo-day.webp" alt="Experts Live Saudi Demo Day page"></a>
+<h3><a href="projects/experts-live/README.md">Experts Live Saudi 2026</a></h3>
+<p>Two event sites in Arabic and English for a technology conference in Riyadh: a call for speakers, and a Demo Day page where founders apply and investors ask for an invite.</p>
+<p><sub>Next.js 16 · TypeScript · PostgreSQL</sub></p>
+</td>
+</tr>
 </table>
 
 ## What I work with
 
 **Back end:** PHP, Laravel, Filament, MySQL, MariaDB, PostgreSQL, Pest  
-**Front end:** Blade, Tailwind CSS, JavaScript, Alpine.js  
+**Front end:** Blade, Tailwind CSS, JavaScript, Alpine.js, Next.js  
 **Delivery:** GitHub Actions, automated tests, server setup and deployment
 
 ## Work with me
