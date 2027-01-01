@@ -2,7 +2,7 @@
 
 **How a university faculty rents out lab devices and sells supplies without promising the same device twice.**
 
-![Catalog](screenshots/catalog.webp)
+![Catalog](screenshots/catalog-devices.webp)
 
 | | |
 |---|---|

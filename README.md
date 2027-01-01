@@ -30,8 +30,10 @@ Each case study covers the problem, the design decisions and what they cost, and
 </td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 <a href="projects/experts-live/README.md"><img src="projects/experts-live/screenshots/demo-day.webp" alt="Experts Live Saudi Demo Day page"></a>
+</td>
+<td width="50%" valign="top">
 <h3><a href="projects/experts-live/README.md">Experts Live Saudi 2026</a></h3>
 <p><b>Problem:</b> a conference in Riyadh has speakers, founders and investors, in two languages, and each wants something different.</p>
 <p><b>Solution:</b> two event sites, Arabic and English, where founders and investors each see only their own fields and the organisers get one clean list.</p>
