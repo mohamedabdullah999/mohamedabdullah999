@@ -2,7 +2,7 @@
 
 **Software engineer. I design systems around how people work, then build and run them.**
 
-Every system starts as a problem: a device two people want at the same hour, a payment that happens at a counter, a team waiting for a developer to change one sentence. I work out the rules first, turn them into a design the client can read, and then build it: database, back end, interface, tests and the live server.
+Every system starts as someone's problem: a student who travels to another city to ask if a device is free, or a team waiting for a developer to change one sentence. I work out the rules first, turn them into a design the client can read, and then build it: database, back end, interface, tests and the live server.
 
 I also teach full-stack Laravel to about 20 students. Based in Egypt, working in Arabic and English.
 
@@ -17,8 +17,8 @@ Each project has a two-minute version for clients and an engineering page with t
 <td width="50%" valign="top">
 <a href="projects/pharmacy-booking/README.md"><img src="projects/pharmacy-booking/screenshots/cover.webp" alt="Catalog of lab devices in the Pharmacy Booking system"></a>
 <h3><a href="projects/pharmacy-booking/README.md">Pharmacy Booking</a></h3>
-<p><b>Problem:</b> a university faculty rents out lab devices and sells supplies, with payment at a cashier. One device must never be promised to two researchers.</p>
-<p><b>Solution:</b> a booking system that holds the device and the stock for 48 hours, issues a formal invoice, and releases everything by itself if nobody pays.</p>
+<p><b>Problem:</b> students traveled to the faculty just to ask whether a lab device existed, was free, and what it cost. Some trips were wasted.</p>
+<p><b>Solution:</b> they see availability and prices from home, reserve a time, and arrive with an invoice that staff can check in the system.</p>
 <p><sub>Concurrency · Pricing rules · Laravel 13 · MySQL</sub><br><a href="projects/pharmacy-booking/README.md">Overview</a> · <a href="projects/pharmacy-booking/engineering.md">Engineering</a> · <a href="https://pharmacyzued.com">Live</a></p>
 </td>
 <td width="50%" valign="top">
