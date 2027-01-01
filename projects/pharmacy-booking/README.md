@@ -1,26 +1,72 @@
 # Pharmacy Booking
 
-**Equipment booking and lab supplies system for the Faculty of Pharmacy, Zagazig University.**
-
-Researchers book lab equipment by the hour, day, week or month, order lab supplies, and pay at the faculty cashier with a printed invoice. Staff manage items, prices, discounts and payments from one admin panel.
-
-**Live:** [pharmacyzued.com](https://pharmacyzued.com) · **Languages:** Arabic and English · **Stack:** Laravel 13, PHP 8.4, MySQL, Blade, Tailwind CSS 4
-
-> The source code belongs to the client and is private. This page shows how the system works. [Ask me](mailto:mohamed.abdullah.swe@gmail.com) for a walkthrough.
+**How a university faculty rents out lab devices and sells supplies without promising the same device twice.**
 
 ![Catalog](screenshots/catalog.webp)
 
-<sub>Every name, phone number and national ID in the screenshots is invented.</sub>
-
-## What it solves
-
-| Need | What the system does |
+| | |
 |---|---|
-| Two people must not get the same device at the same time | Rejects overlapping periods, and locks the item while an order is being saved |
-| Prices differ by unit: hour, day, week, month, sample, run | Each item has its own list of units and prices, edited by staff |
-| Some people pay less for specific devices | A discount per national ID and item, applied automatically |
-| Payment happens at the cashier, not online | A formal Arabic PDF invoice with a reference number, a deadline and signature lines |
-| Unpaid orders block devices and stock | They expire after 48 hours, and the slot and stock become available again |
+| **Client** | Faculty of Pharmacy, Zagazig University |
+| **My role** | System design, development, deployment |
+| **Users** | Researchers, faculty staff and the cashier |
+| **Stack** | Laravel 13, PHP 8.4, MySQL, Blade, Tailwind CSS 4 |
+| **Live** | [pharmacyzued.com](https://pharmacyzued.com), in Arabic and English |
+
+<sub>The source code belongs to the client and is private. Names, phone numbers and national IDs in the screenshots are invented.</sub>
+
+**Contents:** [The problem](#the-problem) · [Thinking it through](#thinking-it-through) · [Design decisions](#design-decisions) · [How an order works](#how-an-order-works) · [Data model](#data-model) · [Customer side](#customer-side) · [Admin panel](#admin-panel) · [Business rules](#business-rules) · [Security](#security) · [Testing](#testing) · [What production taught me](#what-production-taught-me)
+
+## The problem
+
+The faculty has lab devices that researchers book, and supplies that they buy. It looks like a small online shop until you list the rules:
+
+- A device is one physical object. Two bookings for the same hour means one researcher arrives and cannot work.
+- Devices are priced by the hour, day, week, month, sample or run, and one device can have several of these.
+- Some people get a discount, but only on certain devices.
+- Payment happens at the faculty cashier, after the order. So the system must hold a device for someone who has not paid yet, and may never pay.
+- The invoice is an official Arabic document that staff sign.
+
+## Thinking it through
+
+Three questions shaped the design before any screen existed.
+
+**1. What is the one thing that must never go wrong?** Double booking. A wrong color can be fixed tomorrow. A double booking wastes someone's experiment. So availability is decided in one place, on the server, at the moment the order is saved.
+
+**2. What does "booked" mean when nobody has paid?** It means a hold with a deadline. That turned an order into something with a life: it starts pending, and ends as paid or expired. Every other rule about devices and stock follows from that.
+
+**3. What are devices and supplies, really?** A device is *time*: it is free or busy. A supply is *quantity*: there are some left or not. They share one catalog, one cart and one invoice, and each has its own availability check.
+
+## Design decisions
+
+| Decision | The simpler option, and where it breaks | What this design costs |
+|---|---|---|
+| **Lock the device while an order is saved**, then check for overlaps | Checking in the browser, or checking before saving. Two people can pass the check in the same second | Two orders for the same device wait for each other. At the size of a faculty nobody notices |
+| **Turn every rental into a start and an end**, whatever its unit | Separate logic for hours, days and weeks. An hour booking could then miss a week booking | Converting units needs care: a week is 6 working days, and Fridays do not count |
+| **A late hold stops counting the moment its deadline passes** | Waiting for the scheduled task to cancel it. If the task is late, free devices look busy | Availability looks at the deadline as well as the status |
+| **Return stock only if this step is the one that expired the booking** | Adding the quantity back whenever something expires. The task and a staff member acting together would add it twice | One conditional update before touching stock |
+| **Copy the price and the discount onto the order** | Calculating from today's price list. Changing a price would rewrite old invoices | A few repeated columns |
+| **Signed private links instead of customer accounts** | Accounts mean sign-up and forgotten passwords for someone who may book once | A customer who loses the link needs staff to find the order by its reference |
+| **Build the invoice when it is opened** | Saving the file once. It would still say "unpaid" after payment | A little work on every download |
+
+### Two people, one device, the same hour
+
+```mermaid
+sequenceDiagram
+    participant A as Researcher A
+    participant S as Server
+    participant D as Database
+    participant B as Researcher B
+    A->>S: Order device, 10:00 to 12:00
+    B->>S: Order device, 11:00 to 13:00
+    S->>D: A locks the device
+    Note over D: B waits for the lock
+    S->>D: No overlap, save A
+    D-->>A: Order saved, invoice ready
+    S->>D: B gets the lock and checks again
+    D-->>B: Refused, the time is taken
+```
+
+A cart can hold several devices. They are always locked in the same order, so two carts with the same devices cannot block each other forever. If one line fails, the whole order is undone, and the customer never ends up with half a cart.
 
 ## How an order works
 
@@ -43,6 +89,22 @@ flowchart LR
 | Pending | Waiting for payment | Holds the time slot and the stock |
 | Paid | Confirmed by staff | The booking is final, and the invoice shows it as paid |
 | Expired | Not paid in time | A scheduled task runs every minute, releases the slot and returns the stock once |
+
+## Data model
+
+```mermaid
+erDiagram
+    DEPARTMENT ||--o{ ITEM : groups
+    ITEM ||--|{ PRICING_RULE : "priced by"
+    ITEM ||--o{ BOOKING : "booked as"
+    ITEM ||--o{ NATIONAL_ID_DISCOUNT : "discounted for"
+    ORDER ||--|{ BOOKING : contains
+    PRICING_RULE ||--o{ BOOKING : "used by"
+```
+
+- **Price rules are rows.** Staff add "per sample" or "per week" to a device without a code change.
+- **An order holds bookings.** One payment confirms everything on the invoice.
+- **A discount belongs to one person and one item.** The database refuses a second rule for the same pair.
 
 ## Customer side
 
@@ -97,28 +159,18 @@ Confirming an order marks every booking inside it as paid. If the deadline has p
 - **National ID:** 14 digits with a valid birth date.
 - **Discounts:** calculated on the server and copied onto the order, so changing a discount later does not change old invoices.
 
-## Architecture
+## How the code is organised
 
 The browser sends only what the customer chose. Prices, discounts, end times and stock are always worked out on the server.
 
 | Part | Responsibility |
 |---|---|
-| **BookingService** | Working hours, rental periods, overlaps and stock reservation |
-| **BookingPricingService** | The only place that calculates prices and discounts |
-| **BookingLifecycleService** | Payment and expiry, keeping orders, bookings and stock in step |
-| **InvoicePdf** | The Arabic invoice, built on request so it always shows the current status |
-| **CheckoutController** | Saves the whole cart in one transaction: all of it or nothing |
+| **Booking** | Working hours, rental periods, overlaps and stock reservation |
+| **Pricing** | The only place that calculates prices and discounts, in whole piastres to avoid rounding errors |
+| **Lifecycle** | Payment and expiry, keeping orders, bookings and stock in step |
+| **Invoice** | The Arabic PDF |
+| **Checkout** | Saves the whole cart in one transaction: all of it or nothing |
 | **Scheduled task** | Expires unpaid orders every minute |
-
-```mermaid
-erDiagram
-    DEPARTMENT ||--o{ ITEM : groups
-    ITEM ||--|{ PRICING_RULE : "priced by"
-    ITEM ||--o{ BOOKING : "booked as"
-    ITEM ||--o{ NATIONAL_ID_DISCOUNT : "discounted for"
-    ORDER ||--|{ BOOKING : contains
-    PRICING_RULE ||--o{ BOOKING : "used by"
-```
 
 ## Security
 
@@ -129,9 +181,23 @@ erDiagram
 - Security headers on every page, and secure session cookies in production
 - `composer audit` runs in CI and stops the build on a known vulnerability
 
-## Tests
+## Testing
 
-79 automated tests cover pricing and discounts, overlaps and working hours, stock, payment and expiry, private links, and the admin rules. They run on every change.
+79 automated tests run on every change, and most of them protect the rules above:
+
+- two overlapping lines for the same device in one cart are refused
+- back-to-back bookings are allowed
+- prices, discounts and end times sent by the browser are ignored
+- stock comes back exactly once
+- an order that is paid too late expires instead
+- deleting a discount does not change old orders
+
+## What production taught me
+
+- **A scheduled task can fail quietly.** Some unpaid orders stayed pending after their deadline because two files on the server were older than the rest. Devices were still bookable, because availability checks the deadline itself. Updating the files expired the late orders.
+- **Real data finds cases the design missed.** One pending order held a booking that was already paid. Expiry now leaves such an order for the staff to settle, because a program should not cancel something a person paid for.
+
+**What I would add next:** a message to the customer before the deadline, and a monthly report of how much each device is used.
 
 ---
 
