@@ -7,7 +7,8 @@
 | | |
 |---|---|
 | **Event** | Experts Live Saudi 2026, a technology conference in Riyadh |
-| **My role** | Design and development of two sites |
+| **My role** | System design, back end, and building both sites from the supplied screens |
+| **UI design** | Screens supplied by the client |
 | **Users** | Speakers, startup founders, investors and the organisers |
 | **Stack** | Next.js 16, TypeScript, PostgreSQL 16 |
 | **Live** | [Call for speakers](https://global.expertslive.sa/speakerreg) · [Demo Day](https://experts-live-landing-page.vercel.app) |
@@ -52,7 +53,7 @@ Six fields, a live character counter, and clear messages in the visitor's langua
 
 <img src="screenshots/arabic-phone.webp" alt="Arabic page on a phone" width="260">
 
-[See the design decisions and what each one costs →](engineering.md)
+[See the engineering decisions and what each one costs →](engineering.md)
 
 ---
 
