@@ -19,6 +19,44 @@ A landowner or developer who wants financing needs a complete file: documents, s
 
 Tawwaq guides the client through each stage on the website, while the team reviews, decides and follows up from an admin panel. Every important step is recorded.
 
+## How it works
+
+The client works from the website, and the team works from the admin. The highlighted steps are the ones I worked on.
+
+```mermaid
+flowchart TD
+    A[Client opens a request<br>for a land or a project] --> B[Team screens the request]
+    B --> C{Suitable?}
+    C -- no --> X[Closed with a reason]
+    C -- yes --> D[Client and team<br>collect the documents]
+    C -. decision needs a second look .-> U[Manager undoes it<br>with a reason]
+    U -.-> B
+    D --> E[Pending documents page<br>shows what is missing]
+    E --> F[Team reviews<br>each document]
+    F -- needs a fix --> D
+    F -- complete --> G[File ready<br>for financing]
+
+    classDef mine fill:#1f6feb,stroke:#58a6ff,color:#ffffff
+    class U,D,E mine
+```
+
+Around every step, the same things happen in the background:
+
+```mermaid
+flowchart LR
+    S[Any step in the journey] --> L[Activity log<br>in clear words]
+    S --> N{Should the client<br>get a message?}
+    N -- yes --> W[Message sent]
+    N -- no --> K[Skipped,<br>and the reason is recorded]
+    S --> T[Analytics event<br>checked against one plan]
+    W --> R[Client page<br>all messages and replies]
+
+    classDef mine fill:#1f6feb,stroke:#58a6ff,color:#ffffff
+    class L,N,K,T,R mine
+```
+
+<sub>Blue: parts I worked on. This is a simplified view, and the detailed stages belong to the company.</sub>
+
 ## How the team works: AI-first engineering
 
 The team worked AI-first on this project. Claude Code wrote the code, and the engineer was responsible for everything around it.
@@ -35,17 +73,18 @@ flowchart LR
 
 My work was the thinking and the judgement: what the system should do, what could go wrong, and whether the result was good enough to merge.
 
-## What I delivered
+## The problems I worked on
 
-| Area | What changed |
+| The problem | The solution |
 |---|---|
-| **Request file** | Managers can undo an early decision, with a reason, while it is still safe to do so. Staff can add a document the client sent by WhatsApp |
-| **Pending documents** | One page for every document still missing across all files, with live counters in the menu |
-| **Client page** | Messages from all of a client's files in one place, with replies, and a dated history of contact consent |
-| **Journey preview** | Staff can see a draft of the client journey through a temporary signed link, without creating a real request |
-| **Activity log** | Entries written in words people understand, with the sender's name |
-| **Analytics** | Every tracked event follows one typed plan, so a wrong or missing event is caught before release |
-| **Reliability** | Clearer rules for when a client is messaged, stronger request limits, and regular package updates |
+| A decision made by mistake had no clean way back | A manager can undo it with a reason, only while nothing later depends on it |
+| Missing documents were spread across many files | One page lists them all, and the menu shows the count |
+| A client with several files had messages in several places | One conversation view for all of them, with replies |
+| Activity records were hard for staff to read | Each entry became a sentence with a name and an action |
+| Checking the client journey meant creating a real request | A temporary preview link shows the draft and saves nothing |
+| Clients often send a document by WhatsApp | Staff can add it to the file themselves, and it goes through the same review |
+| Analytics events could be missing or wrong without anyone noticing | Every event follows one typed plan, so a mistake shows up before release |
+| Two people could act on one document at the same moment | The database accepts a change only if the document is still in the expected state |
 
 I also tested the later stages of the journey from start to finish.
 
@@ -53,6 +92,20 @@ I also tested the later stages of the journey from start to finish.
 
 **1. Two people act in the same second.** A team member cancels a document request while the client is uploading that document. Hiding a button does not help, because both requests are already on their way. The database now accepts a change only if the document is still in the expected state.
 *The cost:* the interface has to explain a new kind of refusal.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as System
+    participant T as Team member
+    T->>S: Cancel this document request
+    C->>S: Upload the document
+    Note over S: Both arrive in the same second
+    S->>S: Upload arrives first and is saved
+    S-->>C: Document received
+    S->>S: Is the document still only requested? No
+    S-->>T: Not cancelled, the client has just uploaded it
+```
 
 **2. Editing something the client has already seen.** Files with history are never deleted here. So a visible note is hidden with a reason, the team keeps the original, and the log shows who changed what.
 *The cost:* older notes had to be linked to the messages they came from.
