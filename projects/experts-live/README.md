@@ -1,21 +1,36 @@
 # Experts Live Saudi 2026
 
-**Two bilingual event sites for a technology conference in Riyadh: a call for speakers, and a Demo Day page for startups and investors.**
-
-**Live:** [Call for speakers](https://global.expertslive.sa/speakerreg) · [Demo Day](https://experts-live-landing-page.vercel.app) · **Stack:** Next.js 16, TypeScript, PostgreSQL 16
+**One conference, two languages, and visitors who came for different reasons.**
 
 ![Demo Day](screenshots/demo-day.webp)
 
+| | |
+|---|---|
+| **Event** | Experts Live Saudi 2026, a technology conference in Riyadh |
+| **My role** | Design and development of two sites |
+| **Users** | Speakers, startup founders, investors and the organisers |
+| **Stack** | Next.js 16, TypeScript, PostgreSQL 16 |
+| **Live** | [Call for speakers](https://global.expertslive.sa/speakerreg) · [Demo Day](https://experts-live-landing-page.vercel.app) |
+
 <sub>The people and companies in the form screenshots are invented.</sub>
 
-## What was needed
+## The problem
 
-| Need | What was built |
-|---|---|
-| Arabic and English treated equally | Separate right-to-left and left-to-right pages, with the title in both languages side by side |
-| Applications collected in one place | Forms saved in PostgreSQL, and exported to a file that opens correctly in Excel in Arabic |
-| Different visitors want different things | A section where visitors pick who they are and see what to do next |
-| The page must not stay open after the event | Tickets and forms are built to close on their own when the event starts |
+The conference needed a call for speakers, and a page for its Demo Day, where startups pitch to investors.
+
+- **Two languages with equal weight.** Arabic reads right to left and English left to right. Translating an English page is not enough: direction, fonts and line lengths all change.
+- **Different visitors on one page.** A founder brings a pitch deck. An investor wants a seat. Showing both the same long form loses both.
+- **Organisers who work in Excel.** They need the applications as a file they can open and sort, with Arabic names intact.
+
+## Design decisions
+
+| Decision | The simpler option, and where it breaks | What this design costs |
+|---|---|---|
+| **Each language has its own address**, with the direction set by the server | Switching the text in the browser. The page flashes in the wrong direction, and search engines see one language | Every text is written twice, in matching files |
+| **One form that changes with the visitor** | Two separate forms, with the same contact fields and checks maintained twice | The form has to know which fields belong to whom |
+| **One applications table**: shared columns for contact details, and a flexible part for the rest | A table for each type of visitor, and then a third one for the next type | The database checks the shared columns, and the code checks the flexible part |
+| **One set of rules for the browser and the server** | Writing the checks twice. Sooner or later they disagree | Both sides must use the same language, here TypeScript |
+| **Store a scrambled form of the visitor's address** | Keeping the real IP address, which is personal data nobody needs | It can show repeats, and cannot show who |
 
 ## How an application works
 
@@ -46,12 +61,6 @@ Six fields, a live character counter, and clear messages in the visitor's langua
 | ![Call for speakers](screenshots/call-for-speakers.webp) | ![Speaker form](screenshots/speaker-form.webp) |
 
 <img src="screenshots/arabic-phone.webp" alt="Arabic page on a phone" width="260">
-
-## After the event
-
-The latest version of both sites closes by date: buttons change, forms become a short notice, and the server refuses late applications. A new edition needs only new dates and texts.
-
-![Closed state](screenshots/closed.webp)
 
 ## How it is built
 
